@@ -1,7 +1,7 @@
 from bs4 import BeautifulSoup
 import requests
 
-URL="https://www.scrapethissite.com/pages/forms/?page_num=1"
+URL="https://www.scrapethissite.com/pages/forms/?page_num=11"
 list_of_dictionaries_info=[]
 
 #Use the requests model to extract the content of the page
@@ -18,24 +18,25 @@ combined=stripped.split(" ")
 new_list=[combined[0]+" "+combined[1]]
 combined=combined[2:]
 combined=new_list+combined
-print(combined)
-combined=[{
+if len(combined)!=9:
+    combined.insert(4," ")
+else:
+    combined[4]=int(combined[4])
 
+combined=[
+    {
     "name": combined[0],
     "year": combined[1],
     "Wins": float(combined[2]),
     "Losses": float(combined[3]),
-    "OT Losses": int(combined[4]),
+    "OT Losses": (combined[4]),
     "Win %": float(combined[5]),
     "Goals For": int(combined[6]),
     "Goals Against": int(combined[7]),
     "+/-": int(combined[8]),
-
-}
+    }
 ]
 print(combined)
-
-
 # for element in final_list:
 #     print(element)
 
