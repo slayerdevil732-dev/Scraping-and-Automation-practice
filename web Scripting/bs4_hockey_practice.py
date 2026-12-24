@@ -11,7 +11,33 @@ request.raise_for_status()
 
 #Use bs4 to create a soup
 soup=BeautifulSoup(request.text, "html.parser")
-print(soup.prettify())
+
+row=soup.select_one(".team")
+stripped=row.get_text(" ", strip=True)
+combined=stripped.split(" ")
+new_list=[combined[0]+" "+combined[1]]
+combined=combined[2:]
+combined=new_list+combined
+print(combined)
+combined=[{
+
+    "name": combined[0],
+    "year": combined[1],
+    "Wins": float(combined[2]),
+    "Losses": float(combined[3]),
+    "OT Losses": int(combined[4]),
+    "Win %": float(combined[5]),
+    "Goals For": int(combined[6]),
+    "Goals Against": int(combined[7]),
+    "+/-": int(combined[8]),
+
+}
+]
+print(combined)
+
+
+# for element in final_list:
+#     print(element)
 
 #Find the css selectors that define the table rows
 
