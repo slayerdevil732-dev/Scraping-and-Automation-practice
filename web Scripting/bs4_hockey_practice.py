@@ -4,10 +4,10 @@ import requests,time
 URL="https://www.scrapethissite.com/pages/forms/?page_num=1"
 list_of_dictionaries_info=[]
 
-#Use the requests model to extract the content of the page
 
 
-#Use bs4 to create a soup
+
+#Use bs4 to create a soup, to retrieve the maximum number of pages
 max_response=requests.get(URL)
 max_response.raise_for_status()
 soup_max=BeautifulSoup(max_response.text, "html.parser")
@@ -15,6 +15,7 @@ max_limit = int(soup_max.select("li a")[-2].text.strip())
 
 
 for i in range(1,max_limit+1):
+    # Use the requests model to extract the content of the page
     URL=f"https://www.scrapethissite.com/pages/forms/?page_num={i}"
     response = requests.get(URL)
     response.raise_for_status()
@@ -37,7 +38,7 @@ for i in range(1,max_limit+1):
             team_wins=int(w.text.strip())
             team_losses=int(l.text.strip())
             if ot_l.text.isspace() or ot_l.text=="": #If it has only spaces inside of it
-                                                     #Second check is beacuse isspace needs at least one space, but an empty string has none
+                                                     #Second check is because isspace needs at least one space, but an empty string has none
                 team_ot_losses=None
             else:
                 team_ot_losses=int(ot_l.text.strip())
