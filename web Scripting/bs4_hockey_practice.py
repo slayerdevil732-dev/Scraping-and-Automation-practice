@@ -12,42 +12,29 @@ request.raise_for_status()
 #Use bs4 to create a soup
 soup=BeautifulSoup(request.text, "html.parser")
 
-row=soup.select_one(".team")
-stripped=row.get_text(" ", strip=True)
-combined=stripped.split(" ")
-new_list=[combined[0]+" "+combined[1]]
-combined=combined[2:]
-combined=new_list+combined
-print(combined)
-combined=[{
+name=soup.select(".name")
+year=soup.select(".year")
+wins=soup.select(".wins")
+losses=soup.select(".losses")
+ot_losses=soup.select(".ot-losses")
+wins_percentage=soup.select('.pct')
+goals_for=soup.select('.gf')
+goals_against=soup.select('.ga')
+plus_minus=soup.select('.diff')
 
-    "name": combined[0],
-    "year": combined[1],
-    "Wins": float(combined[2]),
-    "Losses": float(combined[3]),
-    "OT Losses": int(combined[4]),
-    "Win %": float(combined[5]),
-    "Goals For": int(combined[6]),
-    "Goals Against": int(combined[7]),
-    "+/-": int(combined[8]),
-
-}
-]
-print(combined)
+for n,y,w,l,ot_l,wp,gf,ga,pm in zip(name, year,wins,losses,ot_losses,wins_percentage,goals_for,goals_against,plus_minus):
+    team_name=n.text.strip()
+    team_year=y.text.strip()
+    team_wins=w.text.strip()
+    team_losses=l.text.strip()
+    if ot_l.text.isspace(): #If it has only spaces inside of it
+        team_ot_losses="None"
+    else:
+        team_ot_losses=ot_l.text.strip()
+    print(team_ot_losses)
 
 
-# for element in final_list:
-#     print(element)
-
-#Find the css selectors that define the table rows
-
-#Now use a loop to extract all of that information per page
-
-    #Store in a list of dictionaries
-
-    #Change URL with the loop as you do so
-
-    #End loop if URL matches with a certain format at its last page
-
-
-
+    team_wins_percentage=wp.text.strip()
+    team_goals_for=gf.text.strip()
+    team_goals_against=ga.text.strip()
+    team_plus_minus=pm.text.strip()
